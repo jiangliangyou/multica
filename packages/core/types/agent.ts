@@ -642,6 +642,11 @@ export interface IssueUsageSummary {
   total_output_tokens: number;
   total_cache_read_tokens: number;
   total_cache_write_tokens: number;
+  // Vendor-billed cost for backends that report a native metering unit
+  // instead of tokens (Kiro CLI 2.10+; 0 for token-only backends). See
+  // migration 137 for the aggregation path — the number is summed across
+  // every task on this issue.
+  total_credits: number;
   task_count: number;
 }
 
@@ -654,6 +659,9 @@ export interface RuntimeUsage {
   output_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
+  // Credits: vendor-billed cost for backends that report a native metering
+  // unit instead of tokens (Kiro CLI 2.10+; 0 for token-only backends).
+  credits: number;
 }
 
 export interface RuntimeHourlyActivity {
@@ -674,6 +682,7 @@ export interface RuntimeUsageByAgent {
   output_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
+  credits: number;
   task_count: number;
 }
 
@@ -687,6 +696,7 @@ export interface RuntimeUsageByHour {
   output_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
+  credits: number;
   task_count: number;
 }
 
@@ -704,6 +714,7 @@ export interface DashboardUsageDaily {
   output_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
+  credits: number;
   task_count: number;
 }
 
@@ -718,6 +729,7 @@ export interface DashboardUsageByAgent {
   output_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
+  credits: number;
   task_count: number;
 }
 
